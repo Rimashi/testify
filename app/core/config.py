@@ -10,8 +10,8 @@ load_dotenv()
 
 _DEV_SECRET = "dev-secret-change-me-please-at-least-32-bytes"
 _DEV_ADMIN_PASSWORD = "admin12345"
-_UNSAFE_SECRET_VALUES = {_DEV_SECRET, "replace-with-a-long-random-secret-at-least-32-bytes"}
-_UNSAFE_ADMIN_PASSWORDS = {_DEV_ADMIN_PASSWORD, "change-this-password", "replace-with-a-strong-admin-password"}
+_UNSAFE_SECRET_VALUES = {_DEV_SECRET, "replace-with-a-long-random-secret-at-least-32-bytes", "PASTE_64_BYTE_RANDOM_SECRET_HERE"}
+_UNSAFE_ADMIN_PASSWORDS = {_DEV_ADMIN_PASSWORD, "change-this-password", "replace-with-a-strong-admin-password", "PASTE_STRONG_ADMIN_PASSWORD_HERE"}
 
 
 def _env_bool(name: str, default: bool) -> bool:
