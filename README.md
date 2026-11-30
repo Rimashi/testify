@@ -104,37 +104,33 @@ http://localhost:8000/docs
 
 ## Демо-данные
 
-Для заполнения тестовыми пользователями, группами, тестами и одной завершённой попыткой:
+Для локального демо используйте отдельную пустую базу. Скрипт не удаляет таблицы и отказывается работать с базой, имя которой отличается от `testify_demo` (PostgreSQL) или `testify_demo.db` (SQLite).
 
 ```bash
-python scripts/seed_demo.py
+export DATABASE_URL=sqlite:///./testify_demo.db
+alembic upgrade head
+TESTIFY_ALLOW_DEMO_SEED=1 python scripts/seed_demo.py
+uvicorn app.main:app --reload
 ```
 
-Если нужно полностью пересоздать текущую БД и затем заполнить демо-данными:
+Демонстрационные учётные записи (только для изолированной демо-БД):
 
-```bash
-python scripts/seed_demo.py --reset
-```
+| Роль | Email | Пароль |
+| --- | --- | --- |
+| Преподаватель | teacher@example.com | password123 |
+| Студент | student@example.com | password123 |
+| Автор | author@example.com | password123 |
 
-`--reset` удаляет все существующие таблицы, поэтому используйте его только на тестовой базе.
+Администратор задаётся через `BOOTSTRAP_ADMIN_EMAIL` и `BOOTSTRAP_ADMIN_PASSWORD`; его пароль не публикуется для удалённого демо.
 
-Демо-аккаунты:
-
-```text
-admin@ballplus.ru     / admin12345
-teacher@example.com   / password123
-student@example.com   / password123
-author@example.com    / password123
-```
-
-После seed у студента есть открытый тест и история, у преподавателя — несколько тестов разных статусов, а в админке — несколько групп и пользователей.
+В базе создаются вымышленные группы, пользователи, тесты разных статусов, назначения, ответы и баллы. Подробнее — [сценарий демонстрации](docs/DEMO.md).
 
 ## PostgreSQL через Docker
 
 ```bash
 cp .env.example .env
 # Заполните SECRET_KEY, POSTGRES_PASSWORD и BOOTSTRAP_ADMIN_PASSWORD
-docker compose up --build
+docker compose -f docker-compose.dev.yml up --build
 ```
 
 Для production используйте `.env.production.example` и чек-лист `docs/PRODUCTION.md`.
@@ -145,11 +141,7 @@ docker compose up --build
 alembic upgrade head
 ```
 
-После запуска демо-данные можно добавить так:
-
-```bash
-docker compose exec app python scripts/seed_demo.py
-```
+Для заполнения отдельной демонстрационной БД см. [docs/DEMO.md](docs/DEMO.md). Не запускайте seed на рабочей базе.
 
 ## Локальный PostgreSQL
 

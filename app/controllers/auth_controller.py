@@ -39,9 +39,10 @@ def register(db: Session, data: RegisterRequest) -> JSONResponse:
 
 def login(db: Session, data: LoginRequest) -> JSONResponse:
     user = AuthService(db).authenticate(data)
-    token, _ = SessionService(db).create(user, remember=bool(data.remember))
+    remember = bool(data.remember) and not get_settings().demo_mode
+    token, _ = SessionService(db).create(user, remember=remember)
     response = JSONResponse({"user": user_to_dict(user)})
-    _set_session_cookie(response, token, remember=bool(data.remember))
+    _set_session_cookie(response, token, remember=remember)
     return response
 
 

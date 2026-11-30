@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+from app.core.config import get_settings
 
 router = APIRouter(tags=["pages"])
 templates = Jinja2Templates(directory="app/templates")
@@ -17,7 +18,7 @@ def home(request: Request):
 
 @router.get("/login", response_class=HTMLResponse)
 def login(request: Request):
-    return render(request, "login.html")
+    return render(request, "login.html", demo_mode=get_settings().demo_mode)
 
 
 @router.get("/history", response_class=HTMLResponse)

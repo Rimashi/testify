@@ -7,12 +7,19 @@ $(function () {
     $error.text("").prop("hidden", true);
   }
 
-  $(".auth-tab").on("click", function () {
-    $(".auth-tab").removeClass("is-active");
+  $(".auth-tab[data-auth-target]").on("click", function () {
+    $(".auth-tab[data-auth-target]").removeClass("is-active");
     $(this).addClass("is-active");
     $(".auth-form").removeClass("is-active");
     $("#" + $(this).data("auth-target")).addClass("is-active");
     clear();
+  });
+
+  $("[data-demo-email]").on("click", function () {
+    $("#login-email").val($(this).data("demo-email"));
+    $("#login-password").val("password123");
+    $("#remember").prop("checked", false);
+    $("#login-form").trigger("submit");
   });
 
   bpApi("GET", "/api/groups")
@@ -37,7 +44,14 @@ $(function () {
         remember: $("#remember").is(":checked"),
       });
       const next = bpQuery("next");
-      if (next) return (location.href = next);
+      if (next) {
+        try {
+          const destination = new URL(next, location.origin);
+          if (destination.origin === location.origin && /^https?:$/.test(destination.protocol)) {
+            return (location.href = destination.href);
+          }
+        } catch (_) { /* Invalid redirect: use role home. */ }
+      }
       const role = result?.user?.role;
       location.href =
         role === "admin" ? "/admin" : role === "teacher" ? "/teacher" : "/";

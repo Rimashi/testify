@@ -4,6 +4,7 @@ from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
+from app.core.config import DEMO_ACCOUNTS, get_settings
 from app.db.session import get_db
 from app.models.entities import User, UserRole
 from app.services.session_service import SessionService
@@ -17,6 +18,8 @@ def get_current_user(
     user, _session = SessionService(db).authenticate(raw_token)
     if not user:
         raise AppError("Сессия истекла, отозвана или повреждена", 401)
+    if get_settings().demo_mode and DEMO_ACCOUNTS.get(user.email.lower()) != user.role.value:
+        raise AppError("Аккаунт недоступен в демо", 403)
     return user
 
 

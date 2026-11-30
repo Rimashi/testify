@@ -18,6 +18,18 @@
     <main class="auth-shell">
       <section class="auth-card card">
         <h2>Войдите в аккаунт</h2>
+        {% if demo_mode %}
+        <section class="demo-login" aria-label="Демонстрационные аккаунты">
+          <strong>Демонстрационная версия</strong>
+          <p class="muted">Все данные вымышлены. Можно пройти тест и изучить кабинет преподавателя. Изменение групп и материалов отключено.</p>
+          <div class="demo-login-actions">
+            <button type="button" class="auth-tab" data-demo-email="student@example.com">Студент</button>
+            <button type="button" class="auth-tab" data-demo-email="author@example.com">Автор</button>
+            <button type="button" class="auth-tab" data-demo-email="teacher@example.com">Преподаватель</button>
+            <button type="button" class="auth-tab" data-demo-email="teacher2@example.com">Преподаватель 2</button>
+          </div>
+        </section>
+        {% else %}
         <p class="muted">
           Новый аккаунт создаётся как студент. Роль преподавателя выдаёт
           администратор.
@@ -38,6 +50,7 @@
             Регистрация
           </button>
         </div>
+        {% endif %}
         <div class="auth-error" hidden="hidden" id="auth-error"></div>
         <form class="auth-form is-active" id="login-form">
           <div class="form-group">
@@ -73,6 +86,7 @@
             Войти
           </button>
         </form>
+        {% if not demo_mode %}
         <form class="auth-form" id="register-form">
           <div class="form-group">
             <label class="label">Имя</label
@@ -119,6 +133,7 @@
             Создать аккаунт
           </button>
         </form>
+        {% endif %}
       </section>
     </main>
     <script src="/static/js/vendor/jquery-3.6.1.min.js"></script>
