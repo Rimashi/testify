@@ -34,6 +34,7 @@ services:
     restart: unless-stopped
 
     environment:
+      DEMO_MODE: ${DEMO_MODE:-false}
       APP_NAME: ${APP_NAME:-Testify}
       APP_ENV: ${APP_ENV:-production}
 

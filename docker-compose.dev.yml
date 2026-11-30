@@ -18,6 +18,7 @@ services:
     ports:
       - "8000:8000"
     environment:
+      DEMO_MODE: ${DEMO_MODE:-false}
       APP_NAME: ${APP_NAME:-Testify}
       APP_ENV: ${APP_ENV:-development}
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-testify}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-testify}

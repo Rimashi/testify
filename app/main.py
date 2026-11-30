@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from app.api import admin, attempts, auth, dashboard, groups, library, notifications, pages, teacher, tests, users, yandex
 from app.core.config import get_settings
 from app.core.errors import AppError
-from app.core.http_security import RateLimitMiddleware, SecurityHeadersMiddleware
+from app.core.http_security import DemoModeMiddleware, RateLimitMiddleware, SecurityHeadersMiddleware
 from app.db.bootstrap import bootstrap_admin
 from app.db.session import Base, engine
 import app.models  # noqa: F401  # register SQLAlchemy models
@@ -34,6 +34,7 @@ app = FastAPI(
 )
 # Add the limiter first and headers second so security headers are also applied
 # to middleware-generated 429 responses.
+app.add_middleware(DemoModeMiddleware)
 app.add_middleware(RateLimitMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
 app.mount("/static", StaticFiles(directory="app/static"), name="static")

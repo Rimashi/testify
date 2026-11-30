@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import re
 import threading
 import time
 from collections import defaultdict, deque
@@ -11,6 +12,35 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.core.config import get_settings
+
+
+# The public dataset is shared. Only authentication and test attempts can
+# mutate it over HTTP. New write routes are denied by default in demo mode.
+_DEMO_WRITES = (
+    ("POST", re.compile(r"/api/auth/(?:login|logout)")),
+    ("POST", re.compile(r"/api/tests/[0-9]+/attempts/start")),
+    ("PUT", re.compile(r"/api/attempts/[0-9]+/answers/[0-9]+")),
+    ("POST", re.compile(r"/api/attempts/[0-9]+/submit")),
+)
+
+
+class DemoModeMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        if not get_settings().demo_mode:
+            return await call_next(request)
+        path = request.url.path.rstrip("/") or "/"
+        method = request.method.upper()
+        if path == "/admin" or path == "/api/admin" or path.startswith("/api/admin/"):
+            return JSONResponse({"detail": "Администрирование отключено в демо"}, status_code=403)
+        if path == "/api/yandex" or path.startswith("/api/yandex/"):
+            if path == "/api/yandex/status" and method == "GET":
+                return JSONResponse({"connected": False})
+            return JSONResponse({"detail": "Яндекс Диск отключён в демо"}, status_code=403)
+        if method not in {"GET", "HEAD", "OPTIONS"} and not any(
+            method == allowed and pattern.fullmatch(path) for allowed, pattern in _DEMO_WRITES
+        ):
+            return JSONResponse({"detail": "Изменение данных отключено в публичном демо"}, status_code=403)
+        return await call_next(request)
 
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):

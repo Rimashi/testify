@@ -5,8 +5,17 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 from dotenv import load_dotenv
+from sqlalchemy.engine import make_url
+from pathlib import Path
 
 load_dotenv()
+
+DEMO_ACCOUNTS = {
+    "student@example.com": "student",
+    "author@example.com": "student",
+    "teacher@example.com": "teacher",
+    "teacher2@example.com": "teacher",
+}
 
 _DEV_SECRET = "dev-secret-change-me-please-at-least-32-bytes"
 _DEV_ADMIN_PASSWORD = "admin12345"
@@ -27,6 +36,8 @@ class Settings:
     app_env: str = os.getenv("APP_ENV", "development").strip().lower()
     secret_key: str = os.getenv("SECRET_KEY", _DEV_SECRET)
     database_url: str = os.getenv("DATABASE_URL", "sqlite:///./ballplus.db")
+
+    demo_mode: bool = _env_bool("DEMO_MODE", False)
 
     # Server-side sessions. The browser only stores an opaque random token;
     # only its SHA-256 hash is stored in the database.
@@ -74,6 +85,23 @@ class Settings:
         """Fail closed when a production deployment is obviously unsafe."""
         if self.session_hours <= 0 or self.remember_session_days <= 0:
             raise RuntimeError("SESSION_HOURS and REMEMBER_SESSION_DAYS must be positive")
+
+        if self.demo_mode:
+            url = make_url(self.database_url)
+            valid_db = (
+                url.get_backend_name() == "postgresql" and url.database == "testify_demo"
+            ) or (
+                not self.is_production and url.get_backend_name() == "sqlite"
+                and Path(url.database or "").name == "testify_demo.db"
+            )
+            if not valid_db:
+                raise RuntimeError("DEMO_MODE requires a dedicated testify_demo database")
+            if self.yandex_client_id or self.yandex_client_secret:
+                raise RuntimeError("DEMO_MODE requires empty Yandex credentials")
+            if self.bootstrap_admin_email.strip().lower() in DEMO_ACCOUNTS:
+                raise RuntimeError("Demo account cannot be the bootstrap administrator")
+            if not self.rate_limit_enabled:
+                raise RuntimeError("DEMO_MODE requires rate limiting")
 
         if self.is_production:
             if not self.cookie_secure:

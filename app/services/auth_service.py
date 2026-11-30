@@ -3,6 +3,7 @@ from __future__ import annotations
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
+from app.core.config import DEMO_ACCOUNTS, get_settings
 from app.core.security import hash_password, verify_password
 from app.db.group_repository import GroupRepository
 from app.db.user_repository import UserRepository
@@ -17,6 +18,8 @@ class AuthService:
         self.groups = GroupRepository(db)
 
     def register(self, data: RegisterRequest) -> User:
+        if get_settings().demo_mode:
+            raise AppError("Регистрация отключена в публичном демо", 403)
         if self.users.by_email(str(data.email)):
             raise AppError("Пользователь с такой почтой уже зарегистрирован", 409)
         if data.group_id is not None and (
@@ -39,7 +42,13 @@ class AuthService:
         return self.users.by_id(user.id) or user
 
     def authenticate(self, data: LoginRequest) -> User:
-        user = self.users.by_email(str(data.email))
+        demo = get_settings().demo_mode
+        email = str(data.email).lower()
+        if demo and email not in DEMO_ACCOUNTS:
+            raise AppError("В демо доступны только демонстрационные аккаунты", 403)
+        user = self.users.by_email(email)
+        if demo and user and user.role.value != DEMO_ACCOUNTS[email]:
+            raise AppError("Демонстрационная роль недоступна", 403)
         if not user or not verify_password(data.password, user.password_hash):
             raise AppError("Неверная почта или пароль", 401)
         if not user.is_active:
