@@ -1,0 +1,162 @@
+<!doctype html>
+
+<html data-theme="dark" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Testify — Админка</title>
+    <link href="/static/css/main.css" rel="stylesheet" />
+    <link href="/static/css/admin.css" rel="stylesheet" />
+  </head>
+  <body data-role="admin">
+    <header data-active="admin" data-app-header=""></header>
+    <main class="app-main">
+      <div class="app-main__inner admin-page">
+        <div class="section-head admin-page-head">
+          <div>
+            <h2>Администрирование</h2>
+            <p class="muted">Пользователи, группы и состояние системы.</p>
+          </div>
+        </div>
+        <section class="admin-stats">
+          <article class="admin-stat card">
+            <span>Пользователей</span><strong id="admin-users-count">—</strong>
+          </article>
+          <article class="admin-stat card">
+            <span>Преподавателей</span
+            ><strong id="admin-teachers-count">—</strong>
+          </article>
+          <article class="admin-stat card">
+            <span>Групп</span><strong id="admin-groups-count">—</strong>
+          </article>
+          <article class="admin-stat card">
+            <span>Тестов</span><strong id="admin-tests-count">—</strong>
+          </article>
+        </section>
+        <div class="admin-tabs-row">
+          <div class="admin-tabs">
+            <button class="admin-tab is-active" data-admin-target="users">
+              Пользователи
+            </button>
+            <button class="admin-tab" data-admin-target="groups">Группы</button>
+            <button class="admin-tab" data-admin-target="activity">
+              Активность
+            </button>
+          </div>
+          <button
+            class="btn btn--outline btn--small admin-backup-button"
+            id="admin-backup"
+            type="button"
+          >
+            Выгрузить БД
+          </button>
+        </div>
+        <section class="admin-panel is-active" id="panel-users">
+          <div class="admin-panel-toolbar admin-panel-toolbar--users">
+            <input
+              class="input"
+              id="user-search"
+              placeholder="Найти пользователя"
+            />
+          </div>
+          <div class="admin-user-table" id="user-list">
+            <div class="admin-user-table__head">
+              <span>Пользователь</span>
+              <span>Роль</span>
+              <span>Группа</span>
+              <span>Управление ролью</span>
+              <span>Удаление</span>
+            </div>
+          </div>
+        </section>
+        <section class="admin-panel" id="panel-groups">
+          <div class="admin-panel-toolbar admin-panel-toolbar--groups">
+            <button
+              class="btn btn--primary btn--small"
+              id="admin-create-group"
+              type="button"
+            >
+              + Группа
+            </button>
+          </div>
+          <div class="table-wrap table-wrap--scroll admin-groups-wrap">
+            <table class="admin-groups-table" id="admin-groups-table">
+              <thead>
+                <tr>
+                  <th>Группа</th>
+                  <th>Дисциплина</th>
+                  <th>Преподаватель</th>
+                  <th>Студентов</th>
+                </tr>
+              </thead>
+              <tbody id="admin-groups-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="admin-panel" id="panel-activity">
+          <div class="table-wrap">
+            <table class="admin-activity-table">
+              <thead>
+                <tr>
+                  <th>Время</th>
+                  <th>Событие</th>
+                  <th>Пользователь</th>
+                </tr>
+              </thead>
+              <tbody id="admin-activity-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div class="modal" hidden="" id="admin-group-modal">
+      <section class="modal__card">
+        <div class="modal__head">
+          <div>
+            <h3>Создать группу</h3>
+            <p class="muted small">
+              Укажите группу, дисциплину и преподавателя.
+            </p>
+          </div>
+          <button class="icon-btn" data-modal-close="" type="button">×</button>
+        </div>
+        <form class="stack" id="admin-create-group-form">
+          <div class="form-group">
+            <label class="label">Название группы</label>
+            <input
+              class="input"
+              id="admin-new-group-name"
+              placeholder="НПИбд-04-24"
+              required=""
+            />
+          </div>
+          <div class="form-group">
+            <label class="label">Дисциплина</label>
+            <input
+              class="input"
+              id="admin-new-group-subject"
+              placeholder="Компьютерные сети"
+              required=""
+            />
+          </div>
+          <div class="form-group">
+            <label class="label">Преподаватель</label>
+            <select
+              class="select"
+              data-custom-select=""
+              id="admin-new-group-teacher"
+            >
+              <option value="">Без преподавателя</option>
+            </select>
+          </div>
+          <button class="btn btn--primary btn--wide" type="submit">
+            Создать группу
+          </button>
+        </form>
+      </section>
+    </div>
+    <script src="/static/js/vendor/jquery-3.6.1.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/admin.js"></script>
+  </body>
+</html>

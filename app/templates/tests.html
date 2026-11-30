@@ -1,0 +1,56 @@
+<!doctype html>
+
+<html data-theme="dark" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Testify — Мои тесты</title>
+    <link href="/static/css/main.css" rel="stylesheet" />
+    <link href="/static/css/tests.css" rel="stylesheet" />
+  </head>
+  <body data-role="student">
+    <header data-active="tests" data-app-header=""></header>
+    <main class="app-main">
+      <div class="app-main__inner">
+        <div class="tests-top">
+          <div>
+            <h2>Мои тесты</h2>
+            <p class="muted">
+              Черновики, тесты на проверке и опубликованные работы.
+            </p>
+          </div>
+          <a class="btn btn--primary" href="/create-test">+ Создать тест</a>
+        </div>
+        <div
+          aria-label="Фильтр по статусу"
+          class="status-filters"
+          role="tablist"
+        >
+          <button
+            class="status-filter is-active"
+            data-filter="all"
+            type="button"
+          >
+            Все <span>0</span>
+          </button>
+          <button class="status-filter" data-filter="draft" type="button">
+            Черновики <span>0</span>
+          </button>
+          <button class="status-filter" data-filter="review" type="button">
+            На проверке <span>0</span>
+          </button>
+          <button class="status-filter" data-filter="published" type="button">
+            Опубликованные <span>0</span>
+          </button>
+        </div>
+        <div class="test-list" id="my-tests"></div>
+        <div class="tests-empty card" hidden="" id="tests-empty">
+          По выбранному фильтру тестов нет.
+        </div>
+      </div>
+    </main>
+    <script src="/static/js/vendor/jquery-3.6.1.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/tests.js"></script>
+  </body>
+</html>

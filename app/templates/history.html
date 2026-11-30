@@ -1,0 +1,35 @@
+<!doctype html>
+
+<html data-theme="dark" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Testify — История</title>
+    <link href="/static/css/main.css" rel="stylesheet" />
+    <link href="/static/css/history.css" rel="stylesheet" />
+  </head>
+  <body data-role="student">
+    <header data-active="history" data-app-header=""></header>
+    <main class="app-main">
+      <div class="app-main__inner">
+        <section class="history-header">
+          <h2>История</h2>
+          <p class="muted">Все завершённые тесты и начисленные баллы.</p>
+        </section>
+        <div class="history-toolbar">
+          <input class="input" id="history-search" placeholder="Найти тест" />
+          <select class="select" data-custom-select="" id="history-filter">
+            <option value="all">Все результаты</option>
+            <option value="3">3 балла</option>
+            <option value="2">2 балла</option>
+            <option value="1">1 балл</option>
+          </select>
+        </div>
+        <div class="history-grid" id="history-grid"></div>
+      </div>
+    </main>
+    <script src="/static/js/vendor/jquery-3.6.1.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/history.js"></script>
+  </body>
+</html>

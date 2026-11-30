@@ -1,0 +1,375 @@
+<!doctype html>
+
+<html data-theme="dark" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Testify — Кабинет преподавателя</title>
+    <link href="/static/css/main.css" rel="stylesheet" />
+    <link href="/static/css/teacher.css" rel="stylesheet" />
+  </head>
+  <body data-role="teacher">
+    <header data-active="teacher" data-app-header=""></header>
+    <main class="app-main">
+      <div class="app-main__inner teacher-page">
+        <section class="teacher-hero">
+          <h2>Кабинет преподавателя</h2>
+          <p class="muted">Студенты, тесты и результаты выбранной группы.</p>
+        </section>
+        <div class="teacher-layout">
+          <div class="teacher-main">
+            <section class="teacher-section">
+              <div class="section-head">
+                <div>
+                  <h3>Студенты</h3>
+                  <p class="muted small">
+                    Список автоматически меняется вместе с выбранной группой.
+                  </p>
+                </div>
+                <button class="btn btn--outline" id="add-student" type="button">
+                  + Добавить студента
+                </button>
+              </div>
+              <div class="table-wrap table-wrap--scroll students-table-wrap">
+                <table class="students-table">
+                  <thead>
+                    <tr>
+                      <th>Студент</th>
+                      <th>Почта</th>
+                      <th>Авторских</th>
+                      <th>Баллы</th>
+                    </tr>
+                  </thead>
+                  <tbody id="students-body"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="teacher-section">
+              <div class="section-head teacher-tests-head">
+                <div>
+                  <h3>Тесты группы</h3>
+                  <p class="muted small">
+                    Фильтруйте тесты по дате, статусу и автору.
+                  </p>
+                </div>
+                <a class="btn btn--primary" href="/create-test?role=teacher"
+                  >+ Создать тест</a
+                >
+              </div>
+              <div class="teacher-filters">
+                <div class="teacher-filter teacher-filter--search">
+                  <input
+                    aria-label="Название теста"
+                    class="input"
+                    id="teacher-search"
+                    placeholder="Название теста"
+                  />
+                </div>
+                <div class="teacher-filter teacher-filter--status">
+                  <select
+                    class="select"
+                    data-custom-select=""
+                    id="teacher-status"
+                  >
+                    <option value="all">Все статусы</option>
+                    <option value="draft">Черновик</option>
+                    <option value="review">На проверке</option>
+                    <option value="published">Опубликован</option>
+                  </select>
+                </div>
+                <div class="teacher-filter teacher-filter--author">
+                  <select
+                    class="select"
+                    data-custom-select=""
+                    id="teacher-author"
+                  >
+                    <option value="all">Все авторы</option>
+                  </select>
+                </div>
+                <div class="teacher-filter teacher-filter--date">
+                  <input
+                    aria-label="Дата теста"
+                    class="input"
+                    id="teacher-date"
+                    type="date"
+                  />
+                </div>
+                <div class="teacher-filter teacher-filter--reset">
+                  <button
+                    class="btn btn--outline"
+                    id="teacher-filter-reset"
+                    type="button"
+                  >
+                    Сбросить
+                  </button>
+                </div>
+              </div>
+              <div class="teacher-test-list" id="teacher-test-list"></div>
+            </section>
+          </div>
+          <aside class="teacher-aside">
+            <section class="teacher-side-card card">
+              <div class="teacher-side-card__head">
+                <h3>Текущая группа</h3>
+                <button
+                  class="btn btn--outline btn--small"
+                  id="create-group"
+                  type="button"
+                >
+                  + Группа
+                </button>
+              </div>
+              <div class="form-group">
+                <label class="label">Группа и дисциплина</label>
+                <select
+                  class="select"
+                  data-custom-select=""
+                  id="teacher-group"
+                ></select>
+              </div>
+              <dl class="teacher-group-stats">
+                <div>
+                  <dt>Студентов</dt>
+                  <dd id="group-students-count">—</dd>
+                </div>
+                <div>
+                  <dt>Опубликовано тестов</dt>
+                  <dd id="group-tests-count">—</dd>
+                </div>
+              </dl>
+            </section>
+            <section class="teacher-side-card card yandex-card">
+              <div class="yandex-card__head">
+                <h3>Яндекс Диск</h3>
+                <span class="yandex-status" id="yandex-status"
+                  >Не подключён</span
+                >
+              </div>
+              <p class="muted small">
+                Авторизуйтесь в Яндексе, затем привяжите ведомость к выбранной
+                группе.
+              </p>
+              <a class="btn btn--outline btn--wide" href="#" id="connect-yandex"
+                >Войти в Яндекс</a
+              >
+              <div
+                class="yandex-connected-fields"
+                hidden=""
+                id="yandex-connected-fields"
+              >
+                <div class="yandex-connected-row">
+                  <span class="small muted">Аккаунт привязан</span>
+                  <button
+                    class="link-button"
+                    id="disconnect-yandex"
+                    type="button"
+                  >
+                    Отвязать
+                  </button>
+                </div>
+                <div class="form-group">
+                  <label class="label">Ссылка на ведомость этой группы</label>
+                  <input
+                    class="input"
+                    id="sheet-url"
+                    placeholder="https://disk.yandex.ru/i/..."
+                  />
+                  <p class="form-help">
+                    Ссылка хранится отдельно для каждой группы.
+                  </p>
+                </div>
+                <button
+                  class="btn btn--primary btn--wide"
+                  id="sync-sheet"
+                  type="button"
+                >
+                  Синхронизировать
+                </button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <div class="modal" hidden="" id="publish-modal">
+      <section class="modal__card publish-modal-card">
+        <div class="modal__head">
+          <div>
+            <h3>Опубликовать тест</h3>
+            <p class="muted small">
+              Настройте период доступности и ограничение времени.
+            </p>
+          </div>
+          <button class="icon-btn" data-modal-close="" type="button">×</button>
+        </div>
+        <div class="stack">
+          <div class="grid grid--2">
+            <div class="form-group">
+              <label class="label">Открыть</label>
+              <input class="input" id="publish-opens" type="datetime-local" />
+            </div>
+            <div class="form-group">
+              <label class="label">Закрыть</label>
+              <input class="input" id="publish-closes" type="datetime-local" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label">Время на попытку</label>
+            <select class="select" data-custom-select="" id="publish-duration">
+              <option selected="" value="until">До конца срока</option>
+              <option value="20">20 минут</option>
+              <option value="30">30 минут</option>
+              <option value="45">45 минут</option>
+              <option value="60">60 минут</option>
+              <option value="90">90 минут</option>
+              <option value="custom">Свой вариант…</option>
+            </select>
+            <p class="form-help">
+              «До конца срока» — отдельного таймера нет: попытка завершится в
+              момент закрытия теста.
+            </p>
+          </div>
+          <div class="form-group" hidden="" id="custom-duration-wrap">
+            <label class="label">Свой лимит, минут</label>
+            <input
+              class="input"
+              id="custom-duration"
+              max="1440"
+              min="1"
+              type="number"
+              value="75"
+            />
+          </div>
+          <button
+            class="btn btn--primary btn--wide"
+            id="publish-test"
+            type="button"
+          >
+            Опубликовать
+          </button>
+        </div>
+      </section>
+    </div>
+    <div class="modal" hidden="" id="add-student-modal">
+      <section class="modal__card">
+        <div class="modal__head">
+          <div>
+            <h3>Добавить студента</h3>
+            <p class="muted small">
+              Поиск по ФИО среди студентов, которых можно добавить в текущую
+              группу.
+            </p>
+          </div>
+          <button class="icon-btn" data-modal-close="" type="button">×</button>
+        </div>
+        <input
+          class="input"
+          id="student-modal-search"
+          placeholder="Начните вводить ФИО"
+        />
+        <button class="btn btn--outline btn--small" id="refresh-students" type="button">Обновить список</button>
+        <div class="student-search-list" id="student-search-list" aria-live="polite"></div>
+      </section>
+    </div>
+    <div class="modal" hidden="" id="access-modal">
+      <section class="modal__card access-modal-card">
+        <div class="modal__head">
+          <div>
+            <h3>Доступ к тесту</h3>
+            <p class="muted small">
+              Выберите период и студентов, которым будет доступен тест.
+            </p>
+          </div>
+          <button class="icon-btn" data-modal-close="" type="button">×</button>
+        </div>
+        <div class="stack access-modal-content">
+          <div class="grid grid--2">
+            <div class="form-group">
+              <label class="label">Открыть</label>
+              <input class="input" id="access-opens" type="datetime-local" />
+            </div>
+            <div class="form-group">
+              <label class="label">Закрыть</label>
+              <input class="input" id="access-closes" type="datetime-local" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label">Найти студента</label>
+            <input class="input" id="access-student-search" placeholder="ФИО" />
+          </div>
+          <div class="access-student-list" id="access-student-list"></div>
+          <div class="access-modal-footer">
+            <label class="checkbox access-all-check">
+              <input
+                checked=""
+                class="checkbox__input"
+                id="group-access"
+                type="checkbox"
+              />
+              <span class="checkbox__control"></span>
+              <span>Доступ всей группе</span>
+            </label>
+            <button class="btn btn--primary" id="save-access" type="button">
+              Открыть доступ
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="modal" hidden="" id="create-group-modal">
+      <section class="modal__card">
+        <div class="modal__head">
+          <div>
+            <h3>Создать группу</h3>
+            <p class="muted small">
+              Новая группа появится в списке преподавателя.
+            </p>
+          </div>
+          <button class="icon-btn" data-modal-close="" type="button">×</button>
+        </div>
+        <form class="stack" id="teacher-create-group-form">
+          <div class="form-group">
+            <label class="label">Название группы</label>
+            <input
+              class="input"
+              id="new-group-name"
+              placeholder="Например, НПИбд-03-24"
+              required=""
+            />
+          </div>
+          <div class="form-group">
+            <label class="label">Дисциплина</label>
+            <input
+              class="input"
+              id="new-group-subject"
+              placeholder="Например, Компьютерные сети"
+              required=""
+            />
+          </div>
+          <button class="btn btn--primary btn--wide" type="submit">
+            Создать группу
+          </button>
+        </form>
+      </section>
+    </div>
+    <div class="modal" hidden="" id="student-scores-modal">
+      <section class="modal__card student-scores-modal-card">
+        <div class="modal__head">
+          <div>
+            <h3 id="student-scores-title">Баллы студента</h3>
+            <p class="muted small" id="student-scores-email"></p>
+          </div>
+          <button class="icon-btn" data-modal-close="" type="button">×</button>
+        </div>
+        <div class="student-scores-summary">
+          <span>Итого за тесты</span>
+          <strong id="student-scores-total">0</strong>
+        </div>
+        <div class="student-scores-list" id="student-scores-list"></div>
+      </section>
+    </div>
+    <script src="/static/js/vendor/jquery-3.6.1.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/teacher.js"></script>
+  </body>
+</html>

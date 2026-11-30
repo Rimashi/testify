@@ -1,0 +1,40 @@
+<!doctype html>
+
+<html data-theme="dark" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Testify — Результат</title>
+    <link href="/static/css/main.css" rel="stylesheet" />
+    <link href="/static/css/results.css" rel="stylesheet" />
+  </head>
+  <body data-role="student">
+    <header data-active="history" data-app-header=""></header>
+    <main class="app-main">
+      <div class="app-main__inner results-page">
+        <section class="result-hero card">
+          <div class="result-score" id="result-percent">80%</div>
+          <div>
+            <h2 id="result-heading">Хороший результат</h2>
+            <p class="muted" id="result-title">IPv4 и маршрутизация</p>
+            <div class="result-meta">
+              <span id="result-ratio">8 из 10 правильных</span
+              ><span id="result-score">+3 балла</span
+              ><span id="result-date">29 сент. 2026</span>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="section-head">
+            <h3>Разбор ответов</h3>
+            <a class="btn btn--outline btn--small" href="/history">К истории</a>
+          </div>
+          <div class="review-list" id="review-list"></div>
+        </section>
+      </div>
+    </main>
+    <script src="/static/js/vendor/jquery-3.6.1.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/results.js"></script>
+  </body>
+</html>

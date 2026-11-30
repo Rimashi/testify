@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-testify}
+      POSTGRES_USER: ${POSTGRES_USER:-testify}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-testify} -d ${POSTGRES_DB:-testify}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: ${APP_NAME:-Testify}
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-testify}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-testify}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY is required}
+      AUTO_CREATE_TABLES: "false"
+      SESSION_HOURS: ${SESSION_HOURS:-12}
+      REMEMBER_SESSION_DAYS: ${REMEMBER_SESSION_DAYS:-7}
+      SESSION_COOKIE_NAME: ${SESSION_COOKIE_NAME:-testify_session}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-30}
+      LOGIN_RATE_WINDOW_SECONDS: ${LOGIN_RATE_WINDOW_SECONDS:-60}
+      REGISTER_RATE_LIMIT: ${REGISTER_RATE_LIMIT:-30}
+      REGISTER_RATE_WINDOW_SECONDS: ${REGISTER_RATE_WINDOW_SECONDS:-3600}
+      YANDEX_SYNC_RATE_LIMIT: ${YANDEX_SYNC_RATE_LIMIT:-12}
+      YANDEX_SYNC_RATE_WINDOW_SECONDS: ${YANDEX_SYNC_RATE_WINDOW_SECONDS:-60}
+      SECURITY_HEADERS_ENABLED: ${SECURITY_HEADERS_ENABLED:-true}
+      CSP_REPORT_ONLY: ${CSP_REPORT_ONLY:-false}
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:?BOOTSTRAP_ADMIN_EMAIL is required}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:?BOOTSTRAP_ADMIN_PASSWORD is required}
+      BOOTSTRAP_ADMIN_NAME: ${BOOTSTRAP_ADMIN_NAME:-Администратор Сервиса}
+      YANDEX_CLIENT_ID: ${YANDEX_CLIENT_ID:-}
+      YANDEX_CLIENT_SECRET: ${YANDEX_CLIENT_SECRET:-}
+      YANDEX_REDIRECT_URI: ${YANDEX_REDIRECT_URI:-http://localhost:8000/api/yandex/callback}
+      YANDEX_SCOPE: ${YANDEX_SCOPE:-cloud_api:disk.read cloud_api:disk.write}
+      OAUTH_STATE_MINUTES: ${OAUTH_STATE_MINUTES:-10}
+      OAUTH_NONCE_COOKIE_NAME: ${OAUTH_NONCE_COOKIE_NAME:-testify_oauth_nonce}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

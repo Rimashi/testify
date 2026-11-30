@@ -1,0 +1,73 @@
+<!doctype html>
+
+<html data-theme="dark" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Testify — Главная</title>
+    <link href="/static/css/main.css" rel="stylesheet" />
+    <link href="/static/css/dashboard.css" rel="stylesheet" />
+  </head>
+  <body data-role="student">
+    <header data-active="home" data-app-header=""></header>
+    <main class="app-main">
+      <div class="app-main__inner dashboard-layout">
+        <section class="dashboard-welcome">
+          <h3>Добрый день, <span id="hello-name">Евгений</span></h3>
+          <p id="group-line">
+            НПИбд-01-24  |  Компьютерные сети  |  2026/2027  |  осень
+          </p>
+        </section>
+        <div class="dashboard-main">
+          <section class="dashboard-section">
+            <div class="section-head"><h3>Текущие тесты</h3></div>
+            <div class="current-tests" id="available-tests">
+              <article class="current-test-card card">Загрузка…</article>
+            </div>
+          </section>
+          <section class="dashboard-section dashboard-results">
+            <div class="section-head">
+              <h3>Последние результаты</h3>
+              <a class="section-link" href="/history"
+                >Смотреть все <span>→</span></a
+              >
+            </div>
+            <div class="recent-results" id="recent-results">
+              <article class="result-card">Загрузка…</article>
+            </div>
+          </section>
+        </div>
+        <aside class="dashboard-aside">
+          <section class="aside-card card statistics-card">
+            <h3>Статистика</h3>
+            <dl class="statistics-list">
+              <div class="statistics-row">
+                <dt>Баллов за семестр</dt>
+                <dd id="stat-points">—</dd>
+              </div>
+              <div class="statistics-row">
+                <dt>Тестов пройдено</dt>
+                <dd id="stat-passed">—</dd>
+              </div>
+              <div class="statistics-row">
+                <dt>Авторских тестов</dt>
+                <dd id="stat-authored">—</dd>
+              </div>
+            </dl>
+          </section>
+          <section class="aside-card card prepare-card">
+            <h3>Подготовьте тест к занятию</h3>
+            <p>
+              Каждый автор, который создал минимум 10 вопросов, получает 5
+              баллов.
+            </p>
+            <a class="btn btn--primary btn--wide" href="/tests">Мои тесты</a>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <script src="/static/js/vendor/jquery-3.6.1.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+  </body>
+</html>

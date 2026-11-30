@@ -1,0 +1,76 @@
+<!doctype html>
+
+<html data-theme="dark" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Testify — База тестов</title>
+    <link href="/static/css/main.css" rel="stylesheet" />
+    <link href="/static/css/test-library.css" rel="stylesheet" />
+  </head>
+  <body data-role="teacher">
+    <header data-active="library" data-app-header=""></header>
+    <main class="app-main">
+      <div class="app-main__inner">
+        <div class="section-head">
+          <div>
+            <h2>База тестов</h2>
+            <p class="muted">
+              Материалы для повторного использования. Назначения группам показаны отдельно.
+            </p>
+          </div>
+          <button class="btn btn--primary" id="export-zip" type="button">
+            Скачать выборку ZIP
+          </button>
+        </div>
+        <div class="library-scope"><label class="label" for="lib-scope">Показывать</label><select class="select" id="lib-scope"><option value="materials">Материалы — без копий</option><option value="assignments">Назначения группам</option><option value="all">Все тесты</option></select><span class="muted small">Старые тесты сохранены в материалах. Назначение не изменяет оригинал.</span></div>
+        <div class="library-toolbar">
+          <div class="library-filter library-filter--search">
+            <input class="input" id="lib-search" placeholder="Название теста" />
+          </div>
+          <div class="library-filter library-filter--group">
+            <select class="select" data-custom-select="" id="lib-group">
+              <option value="all">Все группы</option>
+            </select>
+          </div>
+          <div class="library-filter library-filter--status">
+            <select class="select" data-custom-select="" id="lib-status">
+              <option value="all">Все статусы</option>
+              <option value="published">Опубликован</option>
+              <option value="review">На проверке</option>
+              <option value="draft">Черновик</option>
+            </select>
+          </div>
+          <div class="library-filter library-filter--date">
+            <input class="input" id="lib-date" type="date" />
+          </div>
+          <div class="library-filter library-filter--reset">
+            <button class="btn btn--outline" id="lib-reset" type="button">
+              Сбросить
+            </button>
+          </div>
+        </div>
+        <p id="assignment-success" class="muted" role="status" hidden></p>
+        <div class="library-list" id="library-list"></div>
+        <div class="library-empty card" hidden="" id="library-empty">
+          По выбранным фильтрам ничего не найдено.
+        </div>
+      </div>
+    </main>
+    <div class="modal" hidden id="assign-modal"><section class="modal__card assignment-card" role="dialog" aria-modal="true" aria-labelledby="assign-title">
+      <div class="modal__head"><div><h3 id="assign-title">Назначить группе</h3><p class="muted small" id="assign-source"></p></div><button class="icon-btn" data-modal-close type="button" aria-label="Закрыть">×</button></div>
+      <form class="stack" id="assign-form">
+        <div class="form-group"><label class="label" for="assign-group">Группа</label><select class="select" id="assign-group" required></select></div>
+        <div class="form-group"><label class="label" for="assign-date">Дата занятия</label><input class="input" id="assign-date" type="date" required></div>
+        <div class="grid grid--2"><div class="form-group"><label class="label" for="assign-opens">Открыть доступ</label><input class="input" id="assign-opens" type="datetime-local" required></div><div class="form-group"><label class="label" for="assign-closes">Закрыть доступ</label><input class="input" id="assign-closes" type="datetime-local" required></div></div>
+        <div class="form-group"><label class="label" for="assign-duration">Время на прохождение, минут</label><input class="input" id="assign-duration" type="number" min="0" max="240" value="20" required><p class="muted small">0 — до закрытия доступа. Время указано в часовом поясе вашего устройства.</p></div>
+        <p class="muted small">Будет создан отдельный тест для группы. Старые результаты не изменятся, авторские баллы повторно не начисляются.</p>
+        <p id="assign-error" class="muted small" role="alert" hidden></p>
+        <button class="btn btn--primary" type="submit" id="assign-submit">Назначить и опубликовать</button>
+      </form>
+    </section></div>
+    <script src="/static/js/vendor/jquery-3.6.1.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/test-library.js"></script>
+  </body>
+</html>

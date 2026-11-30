@@ -1,0 +1,66 @@
+<!doctype html>
+
+<html data-theme="dark" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Testify — Просмотр теста</title>
+    <link href="/static/css/main.css" rel="stylesheet" />
+    <link href="/static/css/test-view.css" rel="stylesheet" />
+  </head>
+  <body data-role="student">
+    <header data-app-header=""></header>
+    <main class="app-main">
+      <div class="app-main__inner test-view-page">
+        <header class="test-view-head">
+          <div>
+            <h2 id="view-title">Адресация IPv6</h2>
+            <p class="muted test-view-meta" id="view-meta">
+              <span>НПИбд-01-24</span><span>Компьютерные сети</span
+              ><span>01.10.2026</span><span>10 вопросов</span>
+            </p>
+          </div>
+        </header>
+        <div class="test-view-toolbar">
+          <div class="page-actions">
+            <button class="btn btn--outline" id="view-word" type="button">
+              Word
+            </button>
+            <button class="btn btn--secondary" id="view-back" type="button">
+              ← Назад
+            </button>
+          </div>
+        </div>
+        <section class="test-view-card card">
+          <div class="test-view-summary">
+            <div id="view-authors-wrap">
+              <span>Авторы</span
+              ><strong id="view-authors">Иванов Евгений</strong>
+            </div>
+            <div id="view-type-wrap">
+              <span>Тип теста</span><strong id="view-type">Студенческий</strong>
+            </div>
+            <div id="view-count-wrap">
+              <span>Вопросов</span><strong id="view-count">10</strong>
+            </div>
+            <div id="view-status-wrap">
+              <span>Статус</span
+              ><strong
+                ><span class="badge badge--review" id="view-status"
+                  >На проверке</span
+                ></strong
+              >
+            </div>
+          </div>
+        </section>
+        <section class="section preview-section">
+          <div class="section-head"><h3>Вопросы</h3></div>
+          <div class="preview-list" id="preview-list"></div>
+        </section>
+      </div>
+    </main>
+    <script src="/static/js/vendor/jquery-3.6.1.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/test-view.js"></script>
+  </body>
+</html>

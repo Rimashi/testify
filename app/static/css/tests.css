@@ -1,0 +1,126 @@
+.tests-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.tests-top p {
+  margin-bottom: 0;
+}
+
+.status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+.status-filter {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-soft);
+  font-weight: 700;
+  cursor: pointer;
+}
+.status-filter span {
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-faint);
+  font-size: 11px;
+  text-align: center;
+}
+.status-filter:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.status-filter.is-active {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.status-filter.is-active span {
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  color: var(--accent);
+}
+
+.test-list {
+  display: grid;
+  gap: 10px;
+}
+.my-test-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  min-height: 88px;
+  padding: 17px 18px;
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease,
+    transform 0.08s ease;
+}
+.my-test-card:hover,
+.my-test-card:focus-visible {
+  outline: none;
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+.my-test-card:active {
+  transform: translateY(1px);
+}
+.my-test-card__main {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+.my-test-card__main h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.my-test-card__main span {
+  color: var(--text-soft);
+  font-size: 12px;
+}
+.my-test-card__aside {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+.tests-empty {
+  padding: 30px;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .tests-top {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .tests-top .btn {
+    width: 100%;
+  }
+  .status-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .status-filter {
+    justify-content: space-between;
+  }
+  .my-test-card {
+    grid-template-columns: 1fr;
+  }
+  .my-test-card__aside {
+    justify-content: space-between;
+  }
+}

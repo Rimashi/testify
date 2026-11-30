@@ -1,0 +1,102 @@
+<!doctype html>
+
+<html data-theme="dark" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+      name="viewport"
+    />
+    <title>Testify — Прохождение теста</title>
+    <link href="/static/css/main.css" rel="stylesheet" />
+    <link href="/static/css/test.css" rel="stylesheet" />
+  </head>
+  <body data-role="student">
+    <header data-app-header=""></header>
+    <main class="app-main test-page">
+      <div class="test-shell">
+        <section class="test-toolbar">
+          <div>
+            <h2 id="test-title">IPv4 и маршрутизация</h2>
+            <p class="muted" id="test-subject">Компьютерные сети</p>
+          </div>
+          <div class="test-toolbar__right">
+            <div class="timer" id="timer">14:32</div>
+          </div>
+        </section>
+        <div class="answer-progress">
+          <div class="answer-progress__meta">
+            <span id="progress-answered">Отвечено 0 из 5</span
+            ><span id="progress-percent">0%</span>
+          </div>
+          <div class="progress">
+            <div class="progress__bar" id="progress-bar"></div>
+          </div>
+        </div>
+        <div class="test-content">
+          <div class="test-question-column">
+            <article class="question-card card">
+              <div class="question-card__meta">
+                <span class="question-card__number" id="question-index"
+                  >Вопрос 1</span
+                >
+              </div>
+              <h3 id="question-title">Загрузка…</h3>
+              <div class="answer-list" id="answer-list"></div>
+              <p class="question-hint" id="question-hint"></p>
+            </article>
+            <div class="question-actions-bar">
+              <button
+                class="btn btn--secondary"
+                id="prev-question"
+                type="button"
+              >
+                Назад
+              </button>
+              <button class="btn btn--primary" id="next-question" type="button">
+                Следующий вопрос
+              </button>
+            </div>
+          </div>
+          <aside class="test-sidebar">
+            <section class="question-map card">
+              <h3>Навигация</h3>
+              <div class="question-map__grid" id="question-map"></div>
+              <p class="small muted">Отмеченные вопросы уже имеют ответ.</p>
+            </section>
+            <button
+              class="btn btn--outline finish-test-button"
+              id="finish-test"
+              type="button"
+            >
+              Завершить тест
+            </button>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <div class="modal" hidden="" id="finish-modal">
+      <section class="modal__card finish-modal-card">
+        <div class="modal__head">
+          <h3>Завершить тест?</h3>
+          <button class="icon-btn" data-modal-close="" type="button">×</button>
+        </div>
+        <p class="muted" id="finish-message">
+          Вы ответили не на все вопросы. Уверены, что хотите завершить
+          тестирование?
+        </p>
+        <div class="finish-modal-actions">
+          <button class="btn btn--secondary" data-modal-close="" type="button">
+            Продолжить тест
+          </button>
+          <button class="btn btn--primary" id="confirm-finish" type="button">
+            Завершить
+          </button>
+        </div>
+      </section>
+    </div>
+    <script src="/static/js/vendor/jquery-3.6.1.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/test.js"></script>
+  </body>
+</html>

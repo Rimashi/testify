@@ -1,0 +1,175 @@
+<!doctype html>
+
+<html data-theme="dark" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Testify — Конструктор теста</title>
+    <link href="/static/css/main.css" rel="stylesheet" />
+    <link href="/static/css/create-test.css" rel="stylesheet" />
+  </head>
+  <body data-role="student">
+    <header data-active="tests" data-app-header=""></header>
+    <main class="app-main">
+      <div class="app-main__inner">
+        <div class="builder-page-head">
+          <div>
+            <h2 id="builder-heading">Новый тест</h2>
+            <p class="save-state" id="save-state">✓ Все изменения сохранены</p>
+          </div>
+          <a class="btn btn--outline" href="/tests" id="builder-back-link"
+            >← К моим тестам</a
+          >
+        </div>
+        <div class="builder-layout">
+          <div class="builder-main">
+            <section class="builder-card card">
+              <div class="builder-card__head">
+                <div>
+                  <h3>Основные настройки</h3>
+                  <p class="muted small">
+                    Изменения в этом блоке сохраняются автоматически.
+                  </p>
+                </div>
+              </div>
+              <div class="grid grid--2">
+                <div class="form-group">
+                  <label class="label">Название</label>
+                  <input class="input setting-field" id="test-name" value="" />
+                </div>
+                <div class="form-group">
+                  <label class="label">Дата занятия</label>
+                  <input
+                    class="input setting-field"
+                    id="lesson-date"
+                    type="date"
+                    value=""
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="label">Дисциплина</label>
+                  <select
+                    class="select setting-field"
+                    data-custom-select=""
+                    id="test-subject"
+                  ></select>
+                </div>
+                <div class="form-group">
+                  <label class="label">Группа</label>
+                  <select
+                    class="select setting-field"
+                    data-custom-select=""
+                    id="test-group"
+                  ></select>
+                </div>
+              </div>
+            </section>
+            <section class="builder-card card" id="authors-card">
+              <div class="builder-card__head">
+                <div>
+                  <h3>Авторы и квоты</h3>
+                  <p class="muted small">
+                    5 баллов получает автор, который подготовил минимум 10
+                    вопросов.
+                  </p>
+                </div>
+                <button
+                  class="btn btn--outline btn--small"
+                  id="add-author"
+                  type="button"
+                >
+                  + Соавтор
+                </button>
+              </div>
+              <div id="authors"></div>
+            </section>
+            <section class="questions-section">
+              <div class="section-head">
+                <div>
+                  <h3>Вопросы</h3>
+                  <p class="muted small">Каждый вопрос сохраняется отдельно.</p>
+                </div>
+              </div>
+              <div class="question-list" id="question-list"></div>
+              <button class="add-question" id="add-question" type="button">
+                + Добавить вопрос
+              </button>
+            </section>
+          </div>
+          <aside class="builder-aside">
+            <section class="builder-summary card">
+              <div class="builder-summary__head">
+                <h3>Готовность</h3>
+                <span class="badge badge--draft" id="test-status"
+                  >Черновик</span
+                >
+              </div>
+              <div class="summary-line">
+                <span>Всего вопросов</span><strong id="summary-count">0</strong>
+              </div>
+              <div class="summary-line" id="quota-line">
+                <span>Моя квота</span><strong id="summary-quota">0 / 10</strong>
+              </div>
+              <div class="summary-warning" id="quota-warning">
+                До авторской квоты не хватает вопросов.
+              </div>
+            </section>
+            <section class="builder-summary card">
+              <h3>Автопроверка</h3>
+              <p class="small muted">
+                Один вариант — один правильный ответ. Несколько вариантов —
+                можно отметить несколько. Короткий текст — задайте допустимые
+                ответы.
+              </p>
+            </section>
+            <section aria-label="Действия с тестом" class="builder-dock card">
+              <button
+                class="btn btn--secondary btn--wide"
+                id="save-all"
+                type="button"
+              >
+                Сохранить
+              </button>
+              <button
+                class="btn btn--primary btn--wide"
+                id="submit-review"
+                type="button"
+              >
+                На проверку
+              </button>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <div class="modal" hidden="hidden" id="author-modal">
+      <section class="modal__card">
+        <div class="modal__head">
+          <div>
+            <h3>Добавить соавтора</h3>
+            <p class="muted small">Можно выбрать студента из той же группы.</p>
+          </div>
+          <button class="icon-btn" data-modal-close="" type="button">×</button>
+        </div>
+        <div class="stack">
+          <select
+            class="select"
+            data-custom-select=""
+            id="author-select"
+          ></select
+          ><button
+            class="btn btn--primary btn--wide"
+            id="confirm-author"
+            type="button"
+          >
+            Добавить
+          </button>
+        </div>
+      </section>
+    </div>
+    <button class="back-to-top" data-back-to-top="" hidden="">↑</button>
+    <script src="/static/js/vendor/jquery-3.6.1.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/create-test.js"></script>
+  </body>
+</html>

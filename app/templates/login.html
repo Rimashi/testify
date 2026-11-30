@@ -1,0 +1,128 @@
+<!doctype html>
+
+<html data-theme="dark" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Testify — Вход</title>
+    <link href="/static/css/main.css" rel="stylesheet" />
+    <link href="/static/css/login.css" rel="stylesheet" />
+  </head>
+  <body class="auth-page">
+    <button
+      aria-label="Сменить тему"
+      class="icon-btn auth-theme"
+      data-theme-toggle=""
+      type="button"
+    ></button>
+    <main class="auth-shell">
+      <section class="auth-card card">
+        <h2>Войдите в аккаунт</h2>
+        <p class="muted">
+          Новый аккаунт создаётся как студент. Роль преподавателя выдаёт
+          администратор.
+        </p>
+        <div class="auth-tabs">
+          <button
+            class="auth-tab is-active"
+            data-auth-target="login-form"
+            type="button"
+          >
+            Вход
+          </button>
+          <button
+            class="auth-tab"
+            data-auth-target="register-form"
+            type="button"
+          >
+            Регистрация
+          </button>
+        </div>
+        <div class="auth-error" hidden="hidden" id="auth-error"></div>
+        <form class="auth-form is-active" id="login-form">
+          <div class="form-group">
+            <label class="label" for="login-email">Почта</label
+            ><input class="input" id="login-email" type="email" value="" />
+          </div>
+          <div class="form-group">
+            <label class="label" for="login-password">Пароль</label>
+            <div class="input-wrap">
+              <input
+                class="input"
+                id="login-password"
+                type="password"
+                value=""
+              /><button
+                aria-label="Показать пароль"
+                class="input-action"
+                data-password-toggle="#login-password"
+                type="button"
+              ></button>
+            </div>
+          </div>
+          <label class="checkbox"
+            ><input
+              checked=""
+              class="checkbox__input"
+              id="remember"
+              type="checkbox"
+            /><span class="checkbox__control"></span
+            ><span>Запомнить меня</span></label
+          >
+          <button class="btn btn--primary btn--wide" type="submit">
+            Войти
+          </button>
+        </form>
+        <form class="auth-form" id="register-form">
+          <div class="form-group">
+            <label class="label">Имя</label
+            ><input class="input" id="reg-first-name" value="" />
+          </div>
+          <div class="form-group">
+            <label class="label">Фамилия</label
+            ><input class="input" id="reg-last-name" value="" />
+          </div>
+          <div class="form-group">
+            <label class="label">Отчество</label
+            ><input class="input" id="reg-middle-name" value="" />
+          </div>
+          <div class="form-group">
+            <label class="label">Учебная группа</label>
+            <select class="select" data-custom-select="" id="reg-group">
+              <option value="">Без группы</option>
+            </select>
+            <span class="form-help"
+              >Будущему преподавателю можно зарегистрироваться без группы.</span
+            >
+          </div>
+          <div class="form-group">
+            <label class="label">Почта</label
+            ><input class="input" id="reg-email" type="email" value="" />
+          </div>
+          <div class="form-group">
+            <label class="label">Пароль</label>
+            <div class="input-wrap">
+              <input
+                class="input"
+                id="reg-password"
+                type="password"
+                value=""
+              /><button
+                aria-label="Показать пароль"
+                class="input-action"
+                data-password-toggle="#reg-password"
+                type="button"
+              ></button>
+            </div>
+          </div>
+          <button class="btn btn--primary btn--wide" type="submit">
+            Создать аккаунт
+          </button>
+        </form>
+      </section>
+    </main>
+    <script src="/static/js/vendor/jquery-3.6.1.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/login.js"></script>
+  </body>
+</html>
